@@ -1,8 +1,34 @@
 # Yingdao Agent Bridge（0.3.0 预览版）
 
-让已有 AI 助手通过本机影刀 Studio 的真实接口读取流程、构建自动化、运行并核对结果。面向会配置 Python / AI 工具、偶尔使用影刀的用户；支持 Kunar Skill 接入，也可由其他具备本机命令执行能力的助手使用。
+让 AI 助手通过本机影刀 Studio 的真实接口，**读流程、建流程、跑流程、核对结果**。适合会配 Python、偶尔用影刀的人；支持 Kunar Skill，也能被任何能执行本机命令的助手调用。
 
-这是一个独立社区项目。需要自行安装、登录影刀并具备相应功能权限；不包含影刀、模型或 Kunar 授权，不保证免费，也不绕过产品权限。
+**它解决什么**：影刀的图形化流程很难被 AI 直接操作。这个项目做了一层 CLI 桥接，把"当前应用、可用指令、参数 schema、运行结果"变成 AI 能读能写的接口，并且每次修改都留断点与证据。
+
+## 30 秒看懂
+
+| 你能让 AI 做什么 | 对应能力 |
+|---|---|
+| 查当前账号绑定了哪个应用、有哪些流程 | `current` / `bind` / `list` |
+| 按本机指令资料从零搭一个流程 | `build --plan ... --write` |
+| 运行并核对同一次 run 的结果 | `run` / `result --run-id` |
+| 中断后按原计划续跑 | 本地断点与运行证据 |
+| 在 Kunar / Claude / Cursor 里直接调用 | `tools/install_kunar_skill.py` |
+
+## 先决条件
+
+- Windows + 已安装并登录的影刀 Studio（含相应功能权限）。
+- Python（本机验证 3.14，其他版本未实测）。
+- 本项目是独立社区项目：**不包含影刀、模型或 Kunar 授权，不绕过产品权限**。
+
+## 三步装上
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\yingdao.py doctor
+```
+
+首次 `doctor` 的 binding 检查失败是正常的——先 `configure` 指向你的影刀安装位置，再 `bind` 到一个专用测试应用，详见下方「安装与首次运行（Windows）」。
 
 ## 项目定位
 
